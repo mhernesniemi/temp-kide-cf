@@ -1,0 +1,16 @@
+name = "temp-kide-cf"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "CMS_DB"
+database_name = "temp-kide-cf-db"
+database_id = "2bb3f134-5ae5-40fd-989b-4c85caeabf1c" # Run: npx wrangler d1 create temp-kide-cf-db
+
+[triggers]
+crons = ["* * * * *"]  # scheduled publishing — every minute
+
+[[r2_buckets]]
+binding = "CMS_ASSETS"
+bucket_name = "temp-kide-cf-assets"
+# Run: npx wrangler r2 bucket create temp-kide-cf-assets
